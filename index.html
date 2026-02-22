@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Verbenkonjugation Trainer</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <p class="kicker">Aufnahmeprüfung Kurzzeitgymnasium</p>
+      <h1>Verbenkonjugation: Zeiten und Modi</h1>
+      <p>
+        Gemischte starke und schwache Verben. Zwei Richtungen: <strong>Bestimmung -&gt; Form</strong>
+        und <strong>Form -&gt; Bestimmung</strong>. Nach je 10 Aufgaben wird das nächste Set freigeschaltet.
+      </p>
+    </header>
+
+    <section class="status-grid">
+      <article class="card">
+        <h2>Fortschritt</h2>
+        <p><strong>Set:</strong> <span id="setNumber">1</span></p>
+        <p><strong>Aufgabe im Set:</strong> <span id="taskInSet">1</span> / 10</p>
+        <p><strong>Gesamt korrekt:</strong> <span id="correctTotal">0</span></p>
+      </article>
+      <article class="card">
+        <h2>Niveau-Hinweis</h2>
+        <p id="levelHint">Set 1: Indikativ-Grundlagen und erste Perfektformen.</p>
+        <button id="resetBtn" class="ghost" type="button">Fortschritt zurücksetzen</button>
+      </article>
+    </section>
+
+    <section class="card task-card">
+      <p class="task-type" id="taskTypeLabel">Aufgabentyp</p>
+      <h2 id="taskTitle">Aufgabe lädt...</h2>
+      <div id="promptArea"></div>
+
+      <form id="answerForm" autocomplete="off">
+        <div id="textAnswerWrap" class="answer-wrap hidden">
+          <label for="textAnswer">Deine Form</label>
+          <input id="textAnswer" type="text" placeholder="z. B. ich sänge" />
+        </div>
+
+        <div id="selectAnswerWrap" class="answer-wrap hidden">
+          <label for="selMode">Modus</label>
+          <select id="selMode"></select>
+
+          <label for="selTense">Zeit</label>
+          <select id="selTense"></select>
+
+          <label for="selPerson">Person</label>
+          <select id="selPerson"></select>
+
+          <label for="selNumber">Numerus</label>
+          <select id="selNumber"></select>
+
+          <label for="selClass">Verbklasse</label>
+          <select id="selClass"></select>
+        </div>
+
+        <div class="controls">
+          <button id="checkBtn" type="submit" class="primary">Prüfen</button>
+          <button id="nextBtn" type="button" class="ghost hidden">Weiter</button>
+        </div>
+      </form>
+
+      <p id="feedback" class="feedback"></p>
+    </section>
+
+    <section id="unlockCard" class="card unlock hidden">
+      <h2>Set abgeschlossen</h2>
+      <p>Die nächsten 10 Aufgaben sind bereit.</p>
+      <button id="unlockBtn" class="primary" type="button">Nächstes Set freischalten</button>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
